@@ -52,7 +52,6 @@ CAMERAS = (
     "observation.images.cam_left_wrist",
     "observation.images.cam_right_wrist",
 )
-RECORDINGS = 33_365
 REAL_HZ = 60  # One dataset frame is 1/60 s of real time.
 
 
@@ -154,9 +153,11 @@ def pair(args: argparse.Namespace) -> None:
 
 def mixed2x(args: argparse.Namespace) -> None:
     """In the Mixed-2x dataset, episodes `i` and `i + 33,365` are the same recording with different instructions."""
-    if not 0 <= args.episode < RECORDINGS:
-        raise SystemExit(f"--episode must be between 0 and {RECORDINGS - 1}.")
-    other = args.episode + RECORDINGS
+    meta = LeRobotDatasetMetadata(repo_id_of(args.root, args.name), root=args.root)
+    recordings = meta.total_episodes // 2  # 33,365, or fewer in a part of the dataset
+    if not 0 <= args.episode < recordings:
+        raise SystemExit(f"--episode must be between 0 and {recordings - 1}.")
+    other = args.episode + recordings
     dataset = open_dataset(args.root, args.name, episodes=[args.episode, other])
     first_len = episode_range(dataset.meta, args.episode)
     second_len = episode_range(dataset.meta, other)

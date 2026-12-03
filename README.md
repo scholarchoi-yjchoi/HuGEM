@@ -15,7 +15,7 @@ This repository contains a data loading example and the real-robot evaluation pr
 
 ## Datasets
 
-All four datasets contain the same 33,365 demonstrations (76.4 hours of real time) and the same camera videos. They differ only in the instructions attached to each demonstration.
+All four datasets contain the same 33,365 demonstrations (76.5 hours of real time\*) and the same camera videos. They differ only in the instructions attached to each demonstration.
 
 | Dataset | Episodes | Instructions | Use |
 |---|---:|---:|---|
@@ -26,7 +26,7 @@ All four datasets contain the same 33,365 demonstrations (76.4 hours of real tim
 
 The same episode number in HuGEM-Goal, HuGEM-Execution and HuGEM-Mixed-1x is the same recording. In HuGEM-Mixed-2x, episodes `i` and `i + 33,365` are the same recording.
 
-| Task family | Goal-level | Execution-level | Demonstrations | Hours |
+| Task family | Goal-level | Execution-level | Demonstrations | Hours\* |
 |---|---:|---:|---:|---:|
 | Task 1: object to basket | 6 | 48 | 12,037 | 25.4 |
 | Task 2: wiping | 2 | 12 | 6,685 | 29.8 |
@@ -36,6 +36,8 @@ The same episode number in HuGEM-Goal, HuGEM-Execution and HuGEM-Mixed-1x is the
 ## Quick start
 
 ```sh
+# Python 3.12 or newer (LeRobot 0.6.1 requires it), for example in a new conda environment
+conda create -n hugem python=3.12 -y && conda activate hugem
 pip install -r requirements.txt
 
 # Download a dataset from the K-Humanoid Hub (dataset ID from the hub page)
@@ -61,7 +63,7 @@ The datasets use the LeRobot v3.0 format.
 | `observation.images.cam_left_wrist`, `cam_right_wrist` | 480 x 640 x 3 | Wrist cameras |
 | `task` | text | Goal-level or execution-level instruction |
 
-**Timing:** `meta/info.json` declares 30 fps, but one frame is 1/60 s of real time. Dataset timestamps are therefore twice as long as the real motion. Keep using dataset timestamps with LeRobot, and divide by two when you need real time.
+\* **Timing:** `meta/info.json` declares 30 fps, but one frame is 1/60 s of real time. Dataset timestamps are therefore twice as long as the real motion. Keep using dataset timestamps with LeRobot, and divide by two when you need real time. The hours marked with \* are real time, counted at 60 frames per second.
 
 ## Evaluation protocol
 
