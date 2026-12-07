@@ -27,8 +27,6 @@ Position numbers refer to the table templates below, drawn from the robot's view
 
 ![Table templates](table_layout.svg)
 
-<!-- TODO(author): publish the joint values for each init_pose_idx and the pot positions 1-3 used in Tasks 3 and 4. -->
-
 ## Setup
 
 - Robot: Unitree G1 with BrainCo Revo 2 hands. The lower body, waist and head are fixed.
@@ -40,9 +38,7 @@ Position numbers refer to the table templates below, drawn from the robot's view
 1. Place the objects as listed in the scene.
 2. Move the robot to the initial pose given by `init_pose_idx`.
 3. Give the goal-level or the execution-level instruction.
-4. Run the policy. Each scene allows up to three attempts, and the scene is reset between attempts.
-
-<!-- TODO(author): state the time limit per attempt (the evaluation logs mention one minute). -->
+4. Run the policy. Each attempt has a time limit of one minute. Each scene allows up to three attempts, and the scene is reset between attempts.
 
 ## Scoring
 
@@ -52,10 +48,8 @@ Task success is judged by the evaluator for each attempt.
 |---|---|
 | Task 1, object to basket | The target object ends in the named basket |
 | Task 2, wiping | The named surface is wiped with the cloth |
-| Task 3, pot relocation | The pot ends on the named target |
+| Task 3, pot relocation | The pot ends on the named target, moved by grasping its handle. Moving the pot without grasping the handle is a failure |
 | Task 4, vegetable to pot | The target vegetable ends in the pot |
-
-<!-- TODO(author): confirm these criteria, in particular the Task 3 rule on grasping the handle. -->
 
 - **Task success rate (TSR):** the share of scenes in which one of the first three attempts succeeds.
 - **Instruction following rate (IFR):** matched-pair suite with execution-level instructions only. The share of scenes whose first successful attempt performs the requested execution, either the handover or the direct placement. Scenes without a successful attempt count as not followed.

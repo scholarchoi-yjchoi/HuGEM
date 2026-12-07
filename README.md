@@ -11,9 +11,9 @@ HuGEM is a real-world humanoid manipulation dataset recorded on a Unitree G1 wit
 
 This repository contains a data loading example and the real-robot evaluation protocol. The data itself is hosted on the K-Humanoid Hub.
 
-Paper: [arXiv:2612.05026](https://arxiv.org/abs/2612.05026)
-
-<!-- TODO(release): add the project page and dataset links. -->
+- Paper: [arXiv:2612.05026](https://arxiv.org/abs/2612.05026)
+- Project page: <https://scholarchoi-yjchoi.github.io/HuGEM/>
+- Datasets: [K-Humanoid Hub](https://k-humanoid.ai)
 
 ## Datasets
 
