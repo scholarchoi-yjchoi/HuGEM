@@ -11,7 +11,9 @@ HuGEM is a real-world humanoid manipulation dataset recorded on a Unitree G1 wit
 
 This repository contains a data loading example and the real-robot evaluation protocol. The data itself is hosted on the K-Humanoid Hub.
 
-<!-- TODO(release): add the paper, project page and dataset links. -->
+Paper: [arXiv:2612.05026](https://arxiv.org/abs/2612.05026)
+
+<!-- TODO(release): add the project page and dataset links. -->
 
 ## Datasets
 
@@ -85,7 +87,17 @@ The recordings show the people who operated and supervised the robot. Do not use
 
 - Code in this repository: Apache License 2.0 ([LICENSE](LICENSE)).
 - Datasets: CC BY-NC 4.0. Commercial use requires a separate agreement with ETRI ([DATASET_LICENSE.md](DATASET_LICENSE.md)).
+- Any work that uses the datasets, non-commercial or commercial, must cite the paper below. If you use the code, please cite the paper as well.
 
 ## Citation
 
-<!-- TODO(release): add the BibTeX entry after publication. -->
+Cite the paper ([arXiv:2612.05026](https://arxiv.org/abs/2612.05026)) whenever you use HuGEM:
+
+```bibtex
+@article{choi2026hugem,
+  title   = {{HuGEM}: A Humanoid Manipulation Dataset with Paired Goal- and Execution-Level Instructions},
+  author  = {Choi, Yeongjae and Yun, Woo-han and Shin, Jaeho and Kim, Jaehong and Han, ByungOk},
+  journal = {arXiv preprint arXiv:2612.05026},
+  year    = {2026}
+}
+```
